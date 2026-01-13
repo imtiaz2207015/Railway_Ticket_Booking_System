@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.LoginController" prefHeight="700" prefWidth="1000"
+            style="-fx-background-color: #f5f5f5;">
+
+    <!-- Top Bar with Admin Button -->
+    <top>
+        <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-background-color: #2196F3; -fx-padding: 10;">
+            <Button fx:id="adminBtn" text="Admin Panel" onAction="#goToAdminLogin"
+                    style="-fx-background-color: white; -fx-text-fill: #2196F3; -fx-font-weight: bold; -fx-cursor: hand;"/>
+        </HBox>
+    </top>
+
+    <!-- Center Login Form -->
+    <center>
+        <VBox alignment="CENTER" spacing="20" style="-fx-background-color: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);"
+              maxWidth="400" maxHeight="500">
+            <padding>
+                <Insets top="40" right="40" bottom="40" left="40"/>
+            </padding>
+
+            <Label text="User Login" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #2196F3;"/>
+
+            <VBox spacing="5">
+                <Label text="Email" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="emailField" promptText="Enter your email"
+                           style="-fx-pref-height: 40; -fx-font-size: 14;"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Password" style="-fx-font-weight: bold;"/>
+                <PasswordField fx:id="passwordField" promptText="Enter your password"
+                               style="-fx-pref-height: 40; -fx-font-size: 14;"/>
+            </VBox>
+
+            <Button fx:id="loginBtn" text="Login" onAction="#handleLogin" maxWidth="Infinity"
+                    style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-size: 16; -fx-font-weight: bold; -fx-pref-height: 45; -fx-cursor: hand;"/>
+
+            <Button fx:id="registerBtn" text="Register" onAction="#goToRegister" maxWidth="Infinity"
+                    style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 16; -fx-font-weight: bold; -fx-pref-height: 45; -fx-cursor: hand;"/>
+
+            <Label fx:id="messageLabel" style="-fx-text-fill: red; -fx-font-weight: bold;"/>
+        </VBox>
+    </center>
+</BorderPane>

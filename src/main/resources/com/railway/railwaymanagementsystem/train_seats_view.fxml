@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.TrainSeatsViewController" prefHeight="700" prefWidth="1000"
+            style="-fx-background-color: #f5f5f5;">
+
+    <!-- Top Bar -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: #FF5722; -fx-padding: 15;">
+            <Button text="← Back" onAction="#goBack"
+                    style="-fx-background-color: white; -fx-text-fill: #FF5722; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            <Label fx:id="trainLabel" text="Train Name" style="-fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="🔄 Refresh" onAction="#refreshView"
+                    style="-fx-background-color: white; -fx-text-fill: #FF5722; -fx-font-weight: bold; -fx-cursor: hand; -fx-font-size: 14;"/>
+        </HBox>
+    </top>
+
+    <!-- Center Content -->
+    <center>
+        <VBox spacing="20" style="-fx-padding: 30;" alignment="TOP_CENTER">
+
+            <!-- Class Filter -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 0); -fx-max-width: 700;">
+                <Label text="Select Class to View" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+                <HBox spacing="10">
+                    <ToggleButton fx:id="classAACBtn" text="Class A (AC)" toggleGroup="$classGroup" onAction="#filterSeats"
+                                  style="-fx-cursor: hand; -fx-pref-width: 130;"/>
+                    <ToggleButton fx:id="classANonACBtn" text="Class A (Non-AC)" toggleGroup="$classGroup" onAction="#filterSeats"
+                                  style="-fx-cursor: hand; -fx-pref-width: 150;"/>
+                    <ToggleButton fx:id="classBBtn" text="Class B" toggleGroup="$classGroup" onAction="#filterSeats"
+                                  style="-fx-cursor: hand; -fx-pref-width: 100;"/>
+                    <ToggleButton fx:id="classCBtn" text="Class C" toggleGroup="$classGroup" onAction="#filterSeats" selected="true"
+                                  style="-fx-cursor: hand; -fx-pref-width: 100;"/>
+                </HBox>
+            </VBox>
+
+            <!-- Seat Layout -->
+            <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 30; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 0); -fx-max-width: 700;">
+                <Label text="Seat Status" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+
+                <ScrollPane fitToWidth="true" fitToHeight="true" prefHeight="400" style="-fx-background: transparent; -fx-background-color: transparent;">
+                    <GridPane fx:id="seatsGrid" hgap="10" vgap="10" style="-fx-padding: 10; -fx-alignment: center;"/>
+                </ScrollPane>
+
+                <HBox spacing="20" alignment="CENTER">
+                    <HBox spacing="5" alignment="CENTER">
+                        <Label text="▢" style="-fx-font-size: 18; -fx-text-fill: #4CAF50;"/>
+                        <Label text="Available"/>
+                    </HBox>
+                    <HBox spacing="5" alignment="CENTER">
+                        <Label text="▢" style="-fx-font-size: 18; -fx-text-fill: #F44336;"/>
+                        <Label text="Booked"/>
+                    </HBox>
+                </HBox>
+
+                <!-- Statistics -->
+                <Separator/>
+
+                <HBox spacing="30" alignment="CENTER">
+                    <VBox alignment="CENTER" spacing="5">
+                        <Label text="Total Seats" style="-fx-font-size: 12; -fx-text-fill: #757575;"/>
+                        <Label fx:id="totalSeatsLabel" text="28" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+                    </VBox>
+                    <VBox alignment="CENTER" spacing="5">
+                        <Label text="Available" style="-fx-font-size: 12; -fx-text-fill: #4CAF50;"/>
+                        <Label fx:id="availableSeatsLabel" text="0" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #4CAF50;"/>
+                    </VBox>
+                    <VBox alignment="CENTER" spacing="5">
+                        <Label text="Booked" style="-fx-font-size: 12; -fx-text-fill: #F44336;"/>
+                        <Label fx:id="bookedSeatsLabel" text="0" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #F44336;"/>
+                    </VBox>
+                    <VBox alignment="CENTER" spacing="5">
+                        <Label text="Occupancy" style="-fx-font-size: 12; -fx-text-fill: #757575;"/>
+                        <Label fx:id="occupancyLabel" text="0%" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #2196F3;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
